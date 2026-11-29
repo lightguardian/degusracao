@@ -20,6 +20,9 @@ dev-logs:
 dev-shell:
 	$(COMPOSE_DEV) exec app bash
 
+dev-bash:
+	$(COMPOSE_DEV) exec app bash
+
 dev-migrate:
 	$(COMPOSE_DEV) exec app php artisan migrate
 

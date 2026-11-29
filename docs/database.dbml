@@ -48,8 +48,8 @@ Table pets {
   custom_species varchar [null]
   breed_id integer [null, ref: > breeds.id]
   custom_breed varchar [null]
-  weight_kg numeric
-  height_cm numeric
+  weight_g integer
+  height_cm integer
   neutered "tinyint(1)"
   photo_path varchar [null]
   created_at datetime
