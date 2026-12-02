@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreFoodRequest;
 use App\Http\Requests\UpdateFoodRequest;
 use App\Models\Food;
+use Illuminate\Http\Request;
 
 class FoodController extends Controller
 {
@@ -13,7 +14,9 @@ class FoodController extends Controller
      */
     public function index()
     {
-        //
+        return view('foods.index', [
+            'foods' => Food::withAvg('reviews', 'stars')->orderBy('name')->get(),
+        ]);
     }
 
     /**
@@ -21,7 +24,7 @@ class FoodController extends Controller
      */
     public function create()
     {
-        //
+        return view('foods.create');
     }
 
     /**
@@ -29,7 +32,17 @@ class FoodController extends Controller
      */
     public function store(StoreFoodRequest $request)
     {
-        //
+        $data = $request->validated();
+
+        if ($request->hasFile('photo')) {
+            $file = $request->file('photo');
+            $file->storeAs('foods', $file->hashName(), 'public');
+            $data['photo_path'] = $file->hashName();
+        }
+
+        $request->user()->foods()->create($data);
+
+        return redirect()->route('foods.index')->with('success', 'Comida cadastrada.');
     }
 
     /**
@@ -43,9 +56,15 @@ class FoodController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Food $food)
+    public function edit(Request $request, Food $food)
     {
-        //
+        if ($request->user()->cannot('update', $food)) {
+            abort(403, 'Você só pode editar comidas que cadastrou.');
+        }
+
+        return view('foods.edit', [
+            'food' => $food,
+        ]);
     }
 
     /**
@@ -53,14 +72,34 @@ class FoodController extends Controller
      */
     public function update(UpdateFoodRequest $request, Food $food)
     {
-        //
+        $data = $request->validated();
+
+        if ($request->hasFile('photo')) {
+            $file = $request->file('photo');
+            $file->storeAs('foods', $file->hashName(), 'public');
+            $data['photo_path'] = $file->hashName();
+        }
+
+        $food->update($data);
+
+        return redirect()->route('foods.index')->with('success', 'Comida atualizada.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Food $food)
+    public function destroy(Request $request, Food $food)
     {
-        //
+        if ($request->user()->cannot('delete', $food)) {
+            abort(403, 'Você só pode deletar comidas suas.');
+        }
+
+        if ($food->reviews()->exists()) {
+            return back()->with('error', 'Esta comida já tem avaliações e não pode ser excluída.');
+        }
+
+        $food->delete();
+
+        return redirect()->route('foods.index')->with('success', 'Comida excluída.');
     }
 }

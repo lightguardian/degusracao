@@ -2,28 +2,22 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Foundation\Http\FormRequest;
-
-class UpdateReviewRequest extends FormRequest
+class UpdateReviewRequest extends StoreReviewRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        return false;
+        return $this->user()->can('update', $this->route('review'));
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
         return [
-            //
+            'stars' => ['required', 'integer', 'between:1,5'],
+            'price' => ['nullable', 'decimal:0,2'],
+            'note' => ['nullable', 'string'],
         ];
     }
 }

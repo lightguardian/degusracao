@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['stars', 'price', 'note'])]
+#[Fillable(['pet_id', 'food_id', 'stars', 'price', 'note'])]
 class Review extends Model
 {
     use HasFactory;

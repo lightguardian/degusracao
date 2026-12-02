@@ -4,24 +4,37 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreReviewRequest;
 use App\Http\Requests\UpdateReviewRequest;
+use App\Models\Food;
 use App\Models\Review;
+use Illuminate\Http\Request;
 
 class ReviewController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $petIds = $request->user()->pets()->pluck('id');
+
+        return view('reviews.index', [
+            'reviews' => Review::with(['pet', 'food'])->whereIn('pet_id', $petIds)->latest()->get(),
+        ]);
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(Request $request)
     {
-        //
+        $selectedFood = $request->integer('food');
+        $reviewedPetIds = Review::where('food_id', $selectedFood)->pluck('pet_id');
+
+        return view('reviews.create', [
+            'foods' => Food::orderBy('name')->get(),
+            'pets' => $request->user()->pets()->whereNotIn('id', $reviewedPetIds)->orderBy('name')->get(),
+            'selectedFood' => $selectedFood,
+        ]);
     }
 
     /**
@@ -29,7 +42,19 @@ class ReviewController extends Controller
      */
     public function store(StoreReviewRequest $request)
     {
-        //
+        $data = $request->validated();
+
+        foreach ($data['pet_ids'] as $petId) {
+            Review::create([
+                'pet_id' => $petId,
+                'food_id' => $data['food_id'],
+                'stars' => $data['stars'],
+                'price' => $this->normalizePrice($data['price'] ?? null),
+                'note' => $data['note'] ?? null,
+            ]);
+        }
+
+        return redirect()->route('reviews.index')->with('success', 'Avaliação cadastrada.');
     }
 
     /**
@@ -43,9 +68,15 @@ class ReviewController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Review $review)
+    public function edit(Request $request, Review $review)
     {
-        //
+        if ($request->user()->cannot('update', $review)) {
+            abort(403, 'Você só pode editar avaliações que cadastrou.');
+        }
+
+        return view('reviews.edit', [
+            'review' => $review,
+        ]);
     }
 
     /**
@@ -53,14 +84,37 @@ class ReviewController extends Controller
      */
     public function update(UpdateReviewRequest $request, Review $review)
     {
-        //
+        $data = $request->validated();
+        $data['price'] = $this->normalizePrice($data['price'] ?? null);
+
+        $review->update($data);
+
+        return redirect()->route('reviews.index')->with('success', 'Avaliação atualizada.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Review $review)
+    public function destroy(Request $request, Review $review)
     {
-        //
+        if ($request->user()->cannot('delete', $review)) {
+            abort(403, 'Você só pode deletar avaliações que cadastrou.');
+        }
+
+        $review->delete();
+
+        return redirect()->route('reviews.index')->with('success', 'Avaliação excluída.');
+    }
+
+    /**
+     * Transforma em centavos
+     */
+    private function normalizePrice(?string $price): ?int
+    {
+        if (is_null($price)) {
+            return null;
+        }
+
+        return (int) round($price * 100);
     }
 }

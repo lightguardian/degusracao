@@ -2,15 +2,22 @@
 
 namespace Tests\Unit;
 
-use PHPUnit\Framework\TestCase;
+use App\Models\Pet;
+use App\Models\Review;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 class ReviewTest extends TestCase
 {
-    /**
-     * A basic unit test example.
-     */
-    public function test_example(): void
+    use RefreshDatabase;
+
+    public function test_delete_pet(): void
     {
-        $this->assertTrue(true);
+        $pet = Pet::factory()->create();
+        Review::factory()->count(2)->create(['pet_id' => $pet->id]);
+
+        $pet->delete();
+
+        $this->assertSame(0, Review::count());
     }
 }

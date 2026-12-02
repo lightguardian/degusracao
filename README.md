@@ -9,6 +9,7 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 
+
 > Site de avaliações de comidas para pets. Qualquer tipo de comida ou petisco. O tutor registra o que o seu pet achou da comida e esta avaliação fica visível para outros tutores.
 
 Projeto da disciplina Desenvolvimento de Aplicações Backend com Framework (UTFPR).
@@ -67,3 +68,12 @@ Tornar a escolha de comidas e petiscos para pets mais concisa. Permitindo basear
 ![Cadastrar comida](docs/wireframes/04-cadastrar-comida.png)
 
 ![Página da comida](docs/wireframes/05-pagina-da-comida.png)
+
+## O que preciso para rodar
+
+#### 1. Criar o link do storage
+
+```bash
+    make dev-artisan args="storage:link"
+```
+

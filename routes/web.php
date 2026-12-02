@@ -7,6 +7,7 @@ use App\Http\Controllers\FoodController;
 use App\Http\Controllers\PetController;
 use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UserController;
 
 Route::redirect('/', '/dashboard');
 
@@ -20,7 +21,17 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     
+    /* USUÁRIO */
+
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+    Route::controller(UserController::class)->group(function () {
+        Route::prefix('/minha-conta/')->group(function () {
+            Route::get('/editar/', 'edit')->name('users.edit');
+            Route::put('/', 'update')->name('users.update');
+            Route::delete('/', 'destroy')->name('users.destroy');
+        });
+    });
 
 
     /*     
@@ -46,17 +57,17 @@ Route::middleware('auth')->group(function () {
         });
     });
 
-    /* REVIEWS */
+    /* AVALIAÇÕES */
 
     Route::controller(ReviewController::class)->group(function () {
         Route::prefix('/avaliacoes/')->group(function () {
-            Route::get('/', 'index')->name('avaliacoes.index');
-            Route::get('/cadastrar', 'create')->name('avaliacoes.create');
-            Route::post('/', 'store')->name('avaliacoes.store');
-            Route::get('/{review}', 'show')->name('avaliacoes.show')->whereNumber('review');
-            Route::get('/editar/{review}', 'edit')->name('avaliacoes.edit')->whereNumber('review');
-            Route::put('{review}', 'update')->name('avaliacoes.update')->whereNumber('review');
-            Route::delete('{review}', 'destroy')->name('avaliacoes.destroy')->whereNumber('review');
+            Route::get('/', 'index')->name('reviews.index');
+            Route::get('/cadastrar', 'create')->name('reviews.create');
+            Route::post('/', 'store')->name('reviews.store');
+            Route::get('/{review}', 'show')->name('reviews.show')->whereNumber('review');
+            Route::get('/editar/{review}', 'edit')->name('reviews.edit')->whereNumber('review');
+            Route::put('{review}', 'update')->name('reviews.update')->whereNumber('review');
+            Route::delete('{review}', 'destroy')->name('reviews.destroy')->whereNumber('review');
         });
     });
 
@@ -68,7 +79,7 @@ Route::middleware('auth')->group(function () {
             Route::get('/cadastrar', 'create')->name('foods.create');
             Route::post('/', 'store')->name('foods.store');
             Route::get('/{food}', 'show')->name('foods.show')->whereNumber('food');
-            Route::get('/editar/{food}', 'edit')->name('comifoodsdas.edit')->whereNumber('food');
+            Route::get('/editar/{food}', 'edit')->name('foods.edit')->whereNumber('food');
             Route::put('{food}', 'update')->name('foods.update')->whereNumber('food');
             Route::delete('{food}', 'destroy')->name('foods.destroy')->whereNumber('food');
         });

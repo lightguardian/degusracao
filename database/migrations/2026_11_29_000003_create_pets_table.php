@@ -19,9 +19,9 @@ return new class extends Migration
             $table->string("name");
             $table->string("custom_species")->nullable();
             $table->string("custom_breed")->nullable();
-            $table->unsignedInteger("weight_g"); // alterado, gramas melhor para conversao 
-            $table->unsignedInteger("height_cm"); 
-            $table->boolean("neutered");
+            $table->unsignedInteger("weight_g")->nullable();
+            $table->unsignedInteger("height_cm")->nullable(); 
+            $table->boolean("neutered")->nullable();
             $table->string("photo_path")->nullable()->unique();
             $table->timestamps();
         });

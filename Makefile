@@ -45,7 +45,6 @@ ps:
 	$(COMPOSE_DEV) ps
 
 dev-dusk:
-	$(COMPOSE_DEV) exec app touch database/testing.sqlite
 	$(COMPOSE_DEV) exec app php artisan dusk $(args)
 
 help:
