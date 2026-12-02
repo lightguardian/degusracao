@@ -8,6 +8,8 @@ RUN apt-get update \
     && docker-php-ext-install zip pcntl \
     && rm -rf /var/lib/apt/lists/*
 
+RUN printf "upload_max_filesize=5M\npost_max_size=8M\n" > /usr/local/etc/php/conf.d/uploads.ini
+
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 COPY --from=node:24-slim /usr/local/bin/node /usr/local/bin/node

@@ -20,6 +20,9 @@ dev-logs:
 dev-shell:
 	$(COMPOSE_DEV) exec app bash
 
+dev-bash:
+	$(COMPOSE_DEV) exec app bash
+
 dev-migrate:
 	$(COMPOSE_DEV) exec app php artisan migrate
 
@@ -42,7 +45,6 @@ ps:
 	$(COMPOSE_DEV) ps
 
 dev-dusk:
-	$(COMPOSE_DEV) exec app touch database/testing.sqlite
 	$(COMPOSE_DEV) exec app php artisan dusk $(args)
 
 help:
