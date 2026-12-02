@@ -1,9 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Conta')
+@section('title', 'Perfil')
 
 @section('content')
-    <h1 class="text-3xl font-extrabold">Conta</h1>
+    <div class="flex justify-between">
+        <h1 class="text-3xl font-extrabold">Perfil</h1>
+        <div class="flex justify-around">
+            <x-icon-button name="Minhas avaliações" :href="route('reviews.index')"></x-icon-button>
+        </div>
+    </div>
 
     <form action="{{ route('users.update') }}" method="POST" enctype="multipart/form-data" class="flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-sm" novalidate>
         @csrf

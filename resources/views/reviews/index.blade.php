@@ -5,7 +5,9 @@
 @section('content')
     <x-index-page title="Minhas avaliações">
         <x-slot:buttons>
-            <a href="{{ route('reviews.create') }}" class="rounded-full bg-orange-500 px-6 py-3 font-bold text-white hover:bg-orange-600">Nova avaliação</a>
+            <x-icon-button name="Adicionar" href="{{ route('reviews.create') }}">
+                <x-heroicon-o-plus class="size-5" />
+            </x-icon-button>
         </x-slot:buttons>
 
         <x-slot:datatable>

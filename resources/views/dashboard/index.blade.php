@@ -21,9 +21,14 @@
             @foreach ($data['pets'] as $pet)
                 <div class="flex flex-col">
                     <img src="{{ asset('storage/pets/' . $pet->photo_path) }}" alt="{{ $pet->name }}"
-                        class="aspect-square w-full rounded-2xl object-cover">
-                    <span class="font-bold">{{ $pet->name }}</span>
-                    <span class="text-stone-500">{{ $pet->species?->name ?? $pet->custom_species }}</span>
+                        class="aspect-square w-full rounded-t-lg object-cover">
+                    <div class="flex flex-col bg-white p-4 rounded-b-lg ">
+                        <span class="font-extrabold text-lg capitalize">
+                            <x-cut-text :text="$pet->name" :max="15" />
+                        </span>
+                        <span class="text-stone-500  capitalize">{{ $pet->species?->name ?? $pet->custom_species }}</span>
+                    </div>
+
                 </div>
             @endforeach
         </div>
@@ -34,53 +39,84 @@
     </section>
 
     <div class="grid gap-6 md:grid-cols-2 sm:grid-cols-1">
+
+        {{-- Melhores --}}
         <section class="flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-sm">
             <h2 class="text-xl font-bold">Melhores</h2>
-
             @foreach ($data['bestFoods'] as $food)
-                <div class="flex items-left justify-left gap-2 py-5">
-                    <div class="">
-                        <span class="text-center">{{ $loop->iteration + 1 }}</span>
+                @if ($loop->iteration > 1)
+                    <div class="w-full bg-stone-100 h-1 rounded"></div>
+                @endif
+                <div class="flex justify-between items-center">
+
+                    <div class="flex items-left justify-left gap-2 pt-5">
+                        <span
+                            class="text-center align-middle h-15 w-15 rounded-full bg-orange-50 text-orange-500 flex items-center justify-center font-extrabold text-lg">{{ $loop->iteration }}</span>
+                        @if ($food->photo_path)
+                            <img class="w-15 h-15 object-cover rounded"
+                                src="{{ asset('storage/foods/' . $food->photo_path) }}" alt="{{ $food->name }}">
+                        @else
+                            <span
+                                class="flex w-15 h-15 bg-stone-200 rounded items-center justify-center text-center font-extrabold text-stone-500">Sem
+                                foto</span>
+                        @endif
+                        <div class="flex flex-col justify-between">
+                            <span class="font-bold text-lg">
+                                <x-cut-text :text="$food->name" :max="25" />
+                            </span>
+                            <span class="text-stone-500"> {{ $translatedFood[$food->type->value] }} </span>
+                        </div>
                     </div>
 
-                    <span> {{ $food->name }}</span>
-                </div>
-
-                <div class="flex justify-between">
-
-                    <x-heroicon-o-star class="size-5" /> <span
-                        class="font-bold text-orange-600">{{ number_format($food->average, 1, ',', '.') }} estrelas</span>
+                    <div class="flex justify items-right gap-1">
+                        <x-heroicon-o-star class="size-5 text-orange-500" />
+                        <span class="font-extrabold text-stone-600">{{ number_format($food->average, 1, ',', '.') }}
+                        </span>
+                    </div>
                 </div>
             @endforeach
-
-            < class="flex justify-between gap-2">
-
-                <div class="flex justify-right items-right"></div>
-            </>
-
-            <ol class="flex flex-col gap-2">
-
-            </ol>
 
             @if ($data['bestFoods']->isEmpty())
                 <p class="text-stone-500">Nenhuma comida avaliada ainda.</p>
             @endif
         </section>
 
+        {{-- Mais avaliadas --}}
         <section class="flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-sm">
-            <h2 class="text-xl font-bold">Mais avaliadas</h2>
+            <h2 class="text-xl font-bold">Mais Avaliadas</h2>
+            @foreach ($data['mostReviewedFoods'] as $food)
+                @if ($loop->iteration > 1)
+                    <div class="w-full bg-stone-100 h-1 rounded"></div>
+                @endif
+                <div class="flex justify-between items-center">
 
-            <ol class="flex flex-col gap-2">
-                @foreach ($data['mostReviewedFoods'] as $food)
-                    <li class="flex justify-between">
-                        <span>{{ $loop->iteration }}. {{ $food->name }}</span>
-                        <span class="font-bold text-orange-600">{{ $food->total }}
-                            {{ $food->total == 1 ? 'avaliação' : 'avaliações' }}</span>
-                    </li>
-                @endforeach
-            </ol>
+                    <div class="flex items-left justify-left gap-2 pt-5">
+                        <span
+                            class="text-center align-middle h-15 w-15 rounded-full bg-orange-50 text-orange-500 flex items-center justify-center font-extrabold text-lg">{{ $loop->iteration }}</span>
+                        @if ($food->photo_path)
+                            <img class="w-15 h-15 object-cover rounded"
+                                src="{{ asset('storage/foods/' . $food->photo_path) }}" alt="{{ $food->name }}">
+                        @else
+                            <span
+                                class="flex w-15 h-15 bg-stone-200 rounded items-center justify-center text-center font-extrabold text-stone-500">Sem
+                                foto</span>
+                        @endif
+                        <div class="flex flex-col justify-between">
+                            <span class="font-bold text-lg"> {{ $food->name }} </span>
+                            <span class="text-stone-500"> {{ $translatedFood[$food->type->value] }} </span>
+                        </div>
+                    </div>
 
-            @if ($data['mostReviewedFoods']->isEmpty())
+                    <div class="flex justify items-right gap-1">
+                        <span class="font-extrabold text-stone-600">
+
+                            {{ $food->total }} {{ $food->total == 1 ? 'avaliação' : 'avaliações' }}
+                        </span>
+                    </div>
+                </div>
+            @endforeach
+
+            @if ($data['bestFoods']->isEmpty())
                 <p class="text-stone-500">Nenhuma comida avaliada ainda.</p>
             @endif
         </section>

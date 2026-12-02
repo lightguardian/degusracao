@@ -6,7 +6,7 @@ use App\Models\Pet;
 use App\Models\Food;
 use App\Models\Review;
 use Illuminate\View\View;
-
+use App\Enums\FoodType;
 
 class DashboardController extends Controller
 {
@@ -34,8 +34,11 @@ class DashboardController extends Controller
         $data['bestFoods'] = $foods->sortByDesc('average')->take(5);
         $data['mostReviewedFoods'] = $foods->sortByDesc('total')->take(5);
 
+        $translatedFoods = __('food_type'); 
+
         return view('dashboard.index', [
             'data' => $data,
+            'translatedFood' => $translatedFoods,
         ]);
     }
 }

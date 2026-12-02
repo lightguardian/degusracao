@@ -29,7 +29,7 @@ class Food extends Model
         ];
     }
 
-    public function creator(): BelongsTo
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }

@@ -1,5 +1,5 @@
 <header class="bg-white shadow-sm">
-    <div class="mx-auto flex items-center justify-left md:hidden py-4">
+    <div class="mx-auto flex  items-center justify-left md:hidden py-4">
         <button type="button" onclick="toggleMenu()" class="px-4 cursor-pointer text-stone-400">
             <x-heroicon-o-bars-3 class="size-8" />
         </button>
@@ -19,15 +19,15 @@
                     'text-center'
                 ])
             >Início</a>
-            <a href="{{ route('reviews.index') }}" 
+            <a href="{{ route('reviews.food-reviews') }}" 
                 @class([
                     'py-4',
                     'font-bold ',
                     'hover:bg-orange-100',
                     'hover:text-orange-600',
-                    'bg-orange-100' => request()->routeIs('reviews.index'),
-                    'text-orange-600' => request()->routeIs('reviews.index'), // Se ativo fonte fica laranja
-                    'text-stone-600' => ! request()->routeIs('reviews.index'),
+                    'bg-orange-100' => request()->routeIs('reviews.food-reviews'),
+                    'text-orange-600' => request()->routeIs('reviews.food-reviews'), // Se ativo fonte fica laranja
+                    'text-stone-600' => ! request()->routeIs('reviews.food-reviews'),
                         'w-full',
                     'text-center'
                 ])
@@ -100,7 +100,7 @@
                     'text-stone-600' => ! request()->routeIs('dashboard'),
                 ])
             >Início</a>
-            <a href="{{ route('reviews.index') }}" 
+            <a href="{{ route('reviews.food-reviews') }}" 
                 @class([
                     'rounded-full',
                     'px-2',
@@ -108,9 +108,9 @@
                     'font-bold ',
                     'hover:bg-orange-100',
                     'hover:text-orange-600',
-                    'bg-orange-100' => request()->routeIs('reviews.index'),
-                    'text-orange-600' => request()->routeIs('reviews.index'), // Se ativo fonte fica laranja
-                    'text-stone-600' => ! request()->routeIs('reviews.index'),
+                    'bg-orange-100' => request()->routeIs('reviews.food-reviews'),
+                    'text-orange-600' => request()->routeIs('reviews.food-reviews'), // Se ativo fonte fica laranja
+                    'text-stone-600' => ! request()->routeIs('reviews.food-reviews'),
                 ])
             >Avaliações</a>
             <a href="{{ route('foods.index') }}" 

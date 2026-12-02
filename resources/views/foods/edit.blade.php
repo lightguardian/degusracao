@@ -11,13 +11,14 @@
         <x-field name="name" label="Nome" :value="$food->name" />
 
         <x-field name="brand" label="Marca" :value="$food->brand" />
-
         <div class="flex flex-col gap-1">
             <label for="type" class="font-bold">Tipo</label>
             <select id="type" name="type" class="w-full rounded-xl border border-stone-200 bg-white px-4 py-2 focus:border-orange-500 focus:outline-none">
                 <option value="">Escolha o tipo</option>
-                @foreach (\App\Enums\FoodType::cases() as $type)
-                    <option value="{{ $type->value }}" @selected(old('type', $food->type->value) == $type->value)>{{ __('food_type.' . $type->value) }}</option>
+                @foreach ($foodTypes as $type)
+                    <option value="{{ $type->value }}" @selected(old('type', $food->type->value) == $type->value)>
+                        {{ $translatedFood[$type->value] }}
+                    </option>
                 @endforeach
             </select>
             @error('type')

@@ -62,6 +62,7 @@ Route::middleware('auth')->group(function () {
     Route::controller(ReviewController::class)->group(function () {
         Route::prefix('/avaliacoes/')->group(function () {
             Route::get('/', 'index')->name('reviews.index');
+            Route::get('/comidas/{food?}', 'foodReviews')->name('reviews.food-reviews');
             Route::get('/cadastrar', 'create')->name('reviews.create');
             Route::post('/', 'store')->name('reviews.store');
             Route::get('/{review}', 'show')->name('reviews.show')->whereNumber('review');

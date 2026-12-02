@@ -6,16 +6,33 @@ use App\Http\Requests\StoreFoodRequest;
 use App\Http\Requests\UpdateFoodRequest;
 use App\Models\Food;
 use Illuminate\Http\Request;
+use App\Enums\FoodType;
+use Illuminate\Validation\Rule;
 
 class FoodController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
+        $request->validate([
+            'name' => ['nullable', 'string', 'max:100'],
+            'type' => ['nullable', Rule::enum(FoodType::class)],
+        ]);
+
+        $query =  Food::withAvg('reviews', 'stars');
+
+        if ($request->name) {
+            $query->where('name', 'like', '%' . $request->name . '%');
+        }
+
+        if ($request->type) {
+            $query->where('type', 'like', '%' . $request->type . '%');
+        }
+
         return view('foods.index', [
-            'foods' => Food::withAvg('reviews', 'stars')->orderBy('name')->get(),
+            'foods' => $query->orderBy('name')->get(),
         ]);
     }
 
@@ -58,12 +75,16 @@ class FoodController extends Controller
      */
     public function edit(Request $request, Food $food)
     {
+        $translatedFoods = __('food_type'); 
+
         if ($request->user()->cannot('update', $food)) {
             abort(403, 'Você só pode editar comidas que cadastrou.');
         }
-
+        
         return view('foods.edit', [
             'food' => $food,
+            'foodTypes' => FoodType::cases(),
+            'translatedFood' => $translatedFoods,
         ]);
     }
 

@@ -13,9 +13,7 @@
         @endif
     </div>
     @if ($filter)
-        <div class="rounded-2xl bg-white p-4">
-            {{ $filter }}
-        </div>
+        {{ $filter }}       
     @endif
     
     {{ $datatable }}

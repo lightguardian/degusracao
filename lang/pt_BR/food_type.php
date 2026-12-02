@@ -1,5 +1,5 @@
 <?php
-
+// Como o lucascudo criou aqui, continuei daqui o helper
 return [
     'dry_food' => 'Ração seca',
     'wet_food' => 'Ração úmida',
