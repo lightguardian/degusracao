@@ -9,8 +9,13 @@
                 <x-heroicon-o-plus class="size-5" />
             </x-icon-button>
         </x-slot:buttons>
-
         <x-slot:datatable>
+            <x-filters :route="route('reviews.food-reviews')">
+                <x-field label="Comida" name="filter_food"></x-field>
+                <x-field label="Espécie" name="filter_species"></x-field>
+            </x-filters>
+           
+
             <x-datatable :columns="['Pet', 'Comida', 'Tutor', 'Estrelas', 'Preço', 'Observação', 'Ações']" empty="Nenhuma avaliação cadastrada ainda.">
                 @foreach ($reviews as $review)
                     <tr>

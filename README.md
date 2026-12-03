@@ -20,17 +20,69 @@ Ter um leque de opções de fato catalogadas e testadas para alimentação de pe
 
 ## Objetivos
 
-Tornar a escolha de comidas e petiscos para pets mais concisa. Permitindo basear as escolhas de alimentação com base na raça e avaliação que outras pessoas fizeram.
+Tornar a escolha de comidas e petiscos para pets mais concisa. Permitindo basear as escolhas de alimentação com base na espécie e avaliação que outras pessoas fizeram.
 
-## Funcionalidades planejadas
+## Requisitos (módulos da disciplina) implementados
 
-- Cadastro, login e logout do tutor (usuário).
-- Cadastro dos pets, com foto opcional (para implementar o módulo de arquivo da disciplina).
-- CRUD e filtros: comidas, avaliações, pets.
-- Dashboard com comidas melhor avaliadas.
-- Docker, tanto por praticidade para rodar o ambiente em minha máquina, quanto para testes em outras máquinas e requisito da disciplina;
-- CI/CG;
-- Não pensado por enquanto integração com sistema de e-mails;
+### Módulos aplicados
+
+#### Módulo 4
+
+Rotas e controllers: CRUD de pets, comidas e avaliações, com rotas nomeadas.
+
+#### Módulo 5
+
+Telas montadas com layout e componentes reutilizáveis.
+
+- app (conforme a aula)
+- headers
+
+Componentes próprios
+- x-datatable: tabelas (mas sem paginação)
+- x-filters: filtros
+- x-field: campo, form de texto
+- x-icon-button: botão com ícone
+- x-cut-text: cortar texto
+
+#### Módulo 6
+
+Todas as telas estilizadas com Tailwind.
+
+#### Módulo 7
+
+Validação com FormRequest e mensagens em português com repositório [lucascudo/laravel-pt-br-localization](https://github.com/lucascudo/laravel-pt-br-localization).
+
+#### Módulo 8
+
+Cadastro, login e logout feitos à mão. Sem utilização do Sanctum.
+
+#### Módulo 9
+
+Relacionamento de tabelas pelo model.
+
+#### Módulo 10
+
+Seeders e factories para popular o banco, teste de feature e testes unitários.
+
+#### Módulo 11
+
+Só o dono edita e exclui e atualiza. O front já esconde com can, mas é validado novamente no back.
+
+#### Módulo 12
+
+Foto opcional em pets e comidas, imagem pública, storage público.
+
+#### Módulo 13
+
+Testes de navegador com Selenium no Docker.
+
+#### Módulo 14
+
+Testes no GitHub.
+
+### Fora dos módulos
+
+- Docker com Makefile.
 
 ## Documentação
 
@@ -57,23 +109,64 @@ Tornar a escolha de comidas e petiscos para pets mais concisa. Permitindo basear
 
 ## Wireframes
 
-> Wireframes com Figma
+> Wireframes salvos em [docs/wireframes/](docs/wireframes/)
 
-![Início](docs/wireframes/01-inicio.png)
 
-![Comidas](docs/wireframes/02-comidas.png)
+## Print da melhor tela (requisito checkpoint final)
 
-![Meus pets](docs/wireframes/03-meus-pets.png)
+![Dashboard](docs/print/dashboard.png)
 
-![Cadastrar comida](docs/wireframes/04-cadastrar-comida.png)
+## O que preciso para rodar (requisito checkpoint final)
 
-![Página da comida](docs/wireframes/05-pagina-da-comida.png)
+Muitos comandos aqui foram facilitados (alias) pelo arquivo [Makefile](/Makefile), que foi criado com base em um template.
 
-## O que preciso para rodar
+### 1. Possuir o docker compose (Linux) ou docker desktop (Windows) 
 
-#### 1. Criar o link do storage
+- [Instruções de instalação da página oficial](https://docs.docker.com/engine/install/)
+
+### 2. Clonar o repositório
 
 ```bash
-    make dev-artisan args="storage:link"
+git clone https://github.com/lightguardian/degusracao.git
+cd degusracao
+make dev-up
+```
+
+
+### 3. Popular o banco
+O comando `dev-seed` popula o banco com um conjunto inicial de espécies, raças, pet e comidas.
+
+```bash
+make dev-seed
+```
+
+### 4. Criar o link do storage
+
+
+```bash
+make dev-artisan args="storage:link"
+```
+Ou entrar diretamente no container:
+
+```bash
+make dev-bash
+php artisan storage:link
+```
+
+### 5. Navegar no site
+
+O site ficará disponível pela URL:
+```
+http://localhost:8000
+``` 
+
+### 6. Usuário de demonstração
+- E-mail: 
+```
+test@example.com
+```
+- Senha:
+```
+password
 ```
 

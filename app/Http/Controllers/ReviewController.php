@@ -9,6 +9,8 @@ use App\Models\Review;
 use Illuminate\Http\Request;
 use App\Models\Species;
 use App\Models\Breed;
+use App\Enums\FoodType;
+use Illuminate\Validation\Rule;
 
 class ReviewController extends Controller
 {
@@ -26,6 +28,11 @@ class ReviewController extends Controller
 
     public function foodReviews(Request $request, ?int $food = null)
     {
+        $request->validate([
+            'filter_food' => ['nullable', 'string', 'max:100'],
+            'filter_species' => ['nullable', 'string', 'max:100'],
+        ]);
+
 
         $query = Review::select(
                 'reviews.*',
@@ -45,6 +52,20 @@ class ReviewController extends Controller
             ->join('foods', 'foods.id', '=', 'reviews.food_id')
             ->leftJoin('species', 'species.id', '=', 'pets.species_id')
             ->leftJoin('breeds', 'breeds.id', '=', 'pets.breed_id');
+
+        // Filtros
+        if ($request->filter_food) {
+            $query->where('food_name', 'like', '%' . $request->filter_food . '%');
+        }
+
+        if ($request->filter_species) {
+            $specie = '%' . $request->filter_species . '%';
+
+            $query->whereRaw(
+                '(species.name LIKE ? OR pets.custom_species LIKE ?)',
+                [$specie, $specie ]
+            );
+        }
 
         $reviews = $query->orderBy('reviews.created_at', 'desc')->get();
         
