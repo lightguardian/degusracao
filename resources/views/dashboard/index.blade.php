@@ -62,7 +62,7 @@
                         @endif
                         <div class="flex flex-col justify-between">
                             <span class="font-bold text-lg">
-                                <x-cut-text :text="$food->name" :max="25" />
+                                <x-cut-text :text="$food->name" :max="20" />
                             </span>
                             <span class="text-stone-500"> {{ $translatedFood[$food->type->value] }} </span>
                         </div>
@@ -102,7 +102,9 @@
                                 foto</span>
                         @endif
                         <div class="flex flex-col justify-between">
-                            <span class="font-bold text-lg"> {{ $food->name }} </span>
+                            <span class="font-bold text-lg"> 
+                                <x-cut-text :text="$food->name" :max="15" />
+                            </span>
                             <span class="text-stone-500"> {{ $translatedFood[$food->type->value] }} </span>
                         </div>
                     </div>

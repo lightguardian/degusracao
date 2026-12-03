@@ -5,16 +5,21 @@ namespace Tests\Feature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
+use App\Models\User;
 
 class LoginRedirectTest extends TestCase
 {
     /**
      * A basic feature test example.
      */
-    public function test_example(): void
+    public function login_test(): void
     {
-        $response = $this->get('/');
+        // Crio um tutor
+        $tutor = User::factory()->create();
 
-        $response->assertStatus(200);
+        // Acting como tutor acesso dashboard
+        $this->actingAs($tutor)
+            ->get('/dashboard')
+            ->assertOk();
     }
 }
